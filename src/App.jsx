@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 
+// Email parts stay separate and join only at runtime, so the full address
+// never appears as one string in the source, the page text, or link markup.
 const EMAIL_USER = 'aksharaganapathi1';
 const EMAIL_DOMAIN = 'gmail.com';
-const EMAIL = `${EMAIL_USER}@${EMAIL_DOMAIN}`;
 const GITHUB_URL = 'https://github.com/aksharaganapathi';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/aksharaganapathi';
 
@@ -123,6 +124,14 @@ const EDUCATION = [
 ];
 
 const SMALL_PLATE = 'relative grid aspect-square w-24 shrink-0 place-items-center overflow-hidden rounded-[3px] border border-ink/70 md:w-28';
+
+function getEmail() {
+  return `${EMAIL_USER}@${EMAIL_DOMAIN}`;
+}
+
+function openMailClient() {
+  window.location.href = `mailto:${getEmail()}`;
+}
 
 function formatLocalTime() {
   return new Intl.DateTimeFormat('en-US', {
@@ -366,12 +375,13 @@ function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-medium">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group inline-flex items-center gap-1.5 text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
+            <button
+              type="button"
+              onClick={openMailClient}
+              className="group inline-flex cursor-pointer items-center gap-1.5 text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
             >
               Say hello <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-            </a>
+            </button>
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -622,11 +632,11 @@ function Contact() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(getEmail());
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${EMAIL}`;
+      openMailClient();
     }
   };
 
@@ -642,12 +652,14 @@ function Contact() {
         </p>
 
         <div className="mt-9">
-          <a
-            href={`mailto:${EMAIL}`}
-            className="font-display text-xl leading-none tracking-[-0.01em] break-all text-ink underline decoration-accent decoration-2 underline-offset-[8px] transition-colors hover:text-accent sm:text-3xl md:text-[2.2rem]"
+          <button
+            type="button"
+            onClick={openMailClient}
+            className="group inline-flex cursor-pointer items-center gap-3 font-display text-2xl leading-none tracking-[-0.01em] text-ink transition-colors hover:text-accent sm:text-3xl md:text-[2.25rem]"
           >
-            {EMAIL}
-          </a>
+            <span className="underline decoration-accent decoration-2 underline-offset-8">Email me</span>
+            <span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+          </button>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[11px] tracking-[0.16em] uppercase">

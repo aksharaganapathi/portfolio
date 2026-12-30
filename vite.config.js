@@ -12,7 +12,7 @@ export default defineConfig({
       // Content Security Policy - prevents XSS attacks
       // NOTE: 'unsafe-inline' is used for development compatibility with Vite HMR
       // Production deployments should use stricter CSP with nonces or hashes
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self';",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self';",
       // Prevent clickjacking
       'X-Frame-Options': 'DENY',
       // Prevent MIME type sniffing

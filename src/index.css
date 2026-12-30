@@ -5,58 +5,53 @@
 
 :root {
   color-scheme: light;
-  --c-page: #f7f6f2;
-  --c-surface: #ffffff;
-  --c-ink: #16161d;
-  --c-muted: #4b4b57;
-  --c-faint: #696975;
-  --c-line: #e5e2db;
-  --c-line-strong: #cfcbc2;
-  --c-accent: #4338ca;
-  --c-accent-2: #7c3aed;
-  --c-accent-soft: #eef0ff;
-  --c-glow-1: rgba(99, 102, 241, 0.16);
-  --c-glow-2: rgba(236, 72, 153, 0.09);
+  --c-paper: #f3eee4;
+  --c-card: #faf6ee;
+  --c-ink: #1b1916;
+  --c-soft: #4c463d;
+  --c-faint: #665e51;
+  --c-rule: #d5cdbb;
+  --c-accent: #b93c12;
+  --c-accent-hover: #8c2c0b;
+  --c-on-accent: #faf6ee;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 :root.dark {
   color-scheme: dark;
-  --c-page: #0b0b10;
-  --c-surface: #12121a;
-  --c-ink: #f4f4f6;
-  --c-muted: #b4b4c0;
-  --c-faint: #8e8e9c;
-  --c-line: #23232e;
-  --c-line-strong: #343443;
-  --c-accent: #a5b4fc;
-  --c-accent-2: #c4b5fd;
-  --c-accent-soft: rgba(129, 140, 248, 0.12);
-  --c-glow-1: rgba(99, 102, 241, 0.22);
-  --c-glow-2: rgba(217, 70, 239, 0.1);
+  --c-paper: #14120f;
+  --c-card: #1c1915;
+  --c-ink: #f1ebdf;
+  --c-soft: #b9b0a1;
+  --c-faint: #8f8778;
+  --c-rule: #332e27;
+  --c-accent: #ff7a45;
+  --c-accent-hover: #ff9466;
+  --c-on-accent: #14120f;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.96 0 0 0 0 0.93 0 0 0 0 0.86 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-page: var(--c-page);
-  --color-surface: var(--c-surface);
+  --color-paper: var(--c-paper);
+  --color-card: var(--c-card);
   --color-ink: var(--c-ink);
-  --color-muted: var(--c-muted);
+  --color-soft: var(--c-soft);
   --color-faint: var(--c-faint);
-  --color-line: var(--c-line);
-  --color-line-strong: var(--c-line-strong);
+  --color-rule: var(--c-rule);
   --color-accent: var(--c-accent);
-  --color-accent-2: var(--c-accent-2);
-  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-on-accent: var(--c-on-accent);
 }
 
 @layer base {
   html {
-    background-color: var(--c-page);
+    background-color: var(--c-paper);
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -67,19 +62,25 @@
     text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background-color: var(--c-accent);
-    color: #ffffff;
+  /* Give Fraunces its softer, slightly wonky cut for headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote {
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-optical-sizing: auto;
   }
 
-  :root.dark ::selection {
-    color: #0b0b10;
+  ::selection {
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
   }
 
   :focus-visible {
     outline: 2px solid var(--c-accent);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -97,7 +98,22 @@
   }
 }
 
-/* Hero entrance animation (load only; content below the fold stays visible) */
+/* Kannada glyphs (the name stamp and the Kali plate) */
+.kannada {
+  font-family: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Kannada Sangam MN", sans-serif;
+}
+
+/* Fixed paper grain behind the page content */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: 0.35;
+}
+
+/* Hero entrance (load only; the rest of the page is always visible) */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -111,35 +127,13 @@
 }
 
 .hero-enter {
-  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-enter-delayed {
-  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+.hero-enter-d1 {
+  animation-delay: 0.08s;
 }
 
-/* Fixed backdrop: soft radial glows + a grid that fades out below the header */
-.page-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% -10%, var(--c-glow-1), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 100% 5%, var(--c-glow-2), transparent 70%),
-    var(--c-page);
-}
-
-.page-grid {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 45% at 50% 0%, #000 15%, transparent 78%);
-  mask-image: radial-gradient(ellipse 75% 45% at 50% 0%, #000 15%, transparent 78%);
-  opacity: 0.7;
+.hero-enter-d2 {
+  animation-delay: 0.16s;
 }

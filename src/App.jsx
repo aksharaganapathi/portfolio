@@ -36,7 +36,7 @@ const EXPERIENCE = [
     period: 'Aug 2026 — Present',
     location: 'Palo Alto, CA · On-site',
     current: true,
-    summary: "I build generative AI features for AWS Glue, AWS's serverless data integration service. Mostly Python, Java, and finding practical places for AI in real data pipelines.",
+    summary: "I build generative AI features for AWS Glue, AWS's serverless data integration service. My work is mostly Python and Java, plus finding practical ways to use AI in real data pipelines.",
     tech: 'Python · Java · Generative AI · AWS Glue',
   },
   {
@@ -46,7 +46,7 @@ const EXPERIENCE = [
     period: 'Jun 2025 — Aug 2025',
     location: 'Palo Alto, CA · On-site',
     current: false,
-    summary: 'On the RDS team, I worked on PostgreSQL reliability. I built automation that finds unused replication slots and cleans them up before WAL logs fill storage. I also improved CloudWatch logging to catch anomalies early and covered the work with tests.',
+    summary: 'On the RDS team, I worked on PostgreSQL reliability. I built automation that finds unused replication slots and cleans them up before WAL logs fill storage. I also improved CloudWatch logging to catch anomalies early and wrote unit and integration tests for the new code.',
     tech: 'Java · Amazon RDS · PostgreSQL · CloudWatch',
   },
   {
@@ -83,7 +83,7 @@ const FEATURED_PROJECT = {
 const PROJECTS = [
   {
     title: 'Autonomous Robotic Arm',
-    description: 'A team project from my robotics course. OpenCV finds the cup, maps camera pixels to robot coordinates, and inverse kinematics drives an SO-101 arm to stack it.',
+    description: 'A team project from my robotics course. OpenCV locates the cup, maps camera pixels to robot coordinates, and inverse kinematics moves an SO-101 arm to stack it.',
     tech: 'Python · OpenCV · Inverse kinematics',
     links: [{ label: 'Source', href: 'https://github.com/aksharaganapathi/so101-cup-stacking' }],
     award: null,
@@ -92,7 +92,7 @@ const PROJECTS = [
   },
   {
     title: 'ClarityAI',
-    description: "A study app that turns your notes into flashcards. Retrieval-augmented generation keeps the cards tied to your material and the feedback matches what you're studying.",
+    description: "A study app that turns your notes into flashcards. It uses retrieval-augmented generation, so the cards stay tied to your material and the feedback matches what you're studying.",
     tech: 'RAG · LLMs · Full-stack',
     links: [],
     award: null,
@@ -362,7 +362,7 @@ function Hero() {
             I&rsquo;m Akshara, a software engineer at AWS. I work on generative AI for AWS Glue. Before that I worked on PostgreSQL reliability at RDS and Android tools at Samsung Research.
           </p>
           <p className="mt-4 max-w-xl text-base leading-[1.7] text-soft text-pretty md:text-lg">
-            Most of what I enjoy is unglamorous: cleanup jobs, logs that say something useful, and tests that catch problems early.
+            I like making systems more reliable: fewer failures, cleaner data, and logs that actually help.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-medium">
@@ -407,16 +407,16 @@ function About() {
       <div className="mt-9 grid gap-12 md:mt-11 md:grid-cols-12 md:gap-8">
         <div className="space-y-5 text-[17px] leading-[1.75] text-soft text-pretty md:col-span-7">
           <p className="text-xl leading-[1.6] text-ink md:text-[1.35rem]">
-            I care about systems that stay up without drama. My work usually sits in the middle layers: databases, logs, pipelines, and the tooling around them.
+            I&rsquo;ve worked on two AWS teams: RDS, where I focused on PostgreSQL reliability, and now Glue, where I build generative AI features. Before AWS, I built Android tooling at Samsung Research.
           </p>
           <p>
-            I tend to ask &ldquo;what happens when it breaks?&rdquo; On RDS, that meant writing automation to find unused PostgreSQL replication slots and clean them up before WAL logs grew. On Android, it meant test tools that made sensor data trustworthy.
+            The thread through most of my work is reliability: finding problems before customers do, whether that&rsquo;s an unused replication slot filling up storage or sensor data you can trust.
           </p>
           <p>
-            I&rsquo;ve also taught coding at iCode, where I mentored new instructors and helped students debug their first real projects. I still think explaining an idea clearly is half of engineering.
+            I studied computer science at UT Dallas and taught coding at iCode, where I mentored new instructors and helped students debug their first real projects.
           </p>
           <p>
-            These days I&rsquo;m building Kali, an open-source app that teaches the Kannada script one letter at a time.
+            Outside of work, I&rsquo;m building Kali, an open-source app for learning the Kannada script.
           </p>
         </div>
 
@@ -429,7 +429,7 @@ function About() {
           </div>
 
           <div className="mt-9 border-t border-rule pt-5">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">I&rsquo;m happiest with</p>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">I like working on</p>
             <ul className="mt-4 space-y-3 text-[15px] leading-snug text-ink">
               {INTERESTS.map((item) => (
                 <li key={item} className="flex gap-2.5">

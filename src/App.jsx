@@ -17,14 +17,14 @@ const NAV_LINKS = [
 const CARD_ROWS = [
   { label: 'Now', value: 'Software Development Engineer, AWS', detail: 'Gen AI for AWS Glue' },
   { label: 'Before', value: 'Amazon RDS · Samsung Research America' },
-  { label: 'School', value: 'M.S. & B.S. Computer Science', detail: 'The University of Texas at Dallas' },
-  { label: 'Also', value: 'Kali — an open-source app for learning the Kannada script' },
+  { label: 'School', value: 'M.S. & B.S. Computer Science', detail: 'UT Dallas' },
+  { label: 'Also', value: 'Kali — an open-source app for learning Kannada' },
 ];
 
 const INTERESTS = [
   'Distributed systems & backend engineering',
   'Cloud infrastructure & reliability',
-  'AI/ML infrastructure & agentic systems',
+  'AI infrastructure & agentic systems',
   'Big data & distributed processing',
 ];
 
@@ -36,7 +36,7 @@ const EXPERIENCE = [
     period: 'Aug 2026 — Present',
     location: 'Palo Alto, CA · On-site',
     current: true,
-    summary: "I work on generative AI for AWS Glue, AWS's serverless data integration service. Day to day that means Python and Java, and finding practical places to put AI to work in real data pipelines.",
+    summary: "I build generative AI features for AWS Glue, AWS's serverless data integration service. Mostly Python, Java, and finding practical places for AI in real data pipelines.",
     tech: 'Python · Java · Generative AI · AWS Glue',
   },
   {
@@ -46,7 +46,7 @@ const EXPERIENCE = [
     period: 'Jun 2025 — Aug 2025',
     location: 'Palo Alto, CA · On-site',
     current: false,
-    summary: 'I joined the RDS team to work on PostgreSQL reliability. I built automation that finds unused replication slots on customer instances and cleans them up, which keeps WAL logs from growing without limit and quietly eating storage. I also improved CloudWatch logging so replication-slot anomalies surface early with proactive warnings, and backed the work with unit and integration tests. The goal was simple: fewer surprises for customers, and less manual cleanup for support.',
+    summary: 'On the RDS team, I worked on PostgreSQL reliability. I built automation that finds unused replication slots and cleans them up before WAL logs fill storage. I also improved CloudWatch logging to catch anomalies early and covered the work with tests.',
     tech: 'Java · Amazon RDS · PostgreSQL · CloudWatch',
   },
   {
@@ -56,7 +56,7 @@ const EXPERIENCE = [
     period: 'May 2024 — May 2025',
     location: 'Plano, TX · On-site',
     current: false,
-    summary: 'I built Android framework components in Java and Kotlin for Wi-Fi-based user localization and mobile sensing. I shipped an Android app that collects device sensor data for internal machine learning and research projects, and wrote automation and validation tools that made test data cleaner and testing faster. I also tested and debugged mobile software across the stack.',
+    summary: 'I built Android framework components in Java and Kotlin for Wi-Fi localization and mobile sensing. I also shipped an app that collects sensor data for machine learning research, and wrote automation tools that made testing faster and data cleaner.',
     tech: 'Kotlin · Java · Android SDK · SQLite · JUnit',
   },
   {
@@ -66,14 +66,14 @@ const EXPERIENCE = [
     period: 'Aug 2022 — Feb 2023',
     location: 'Dallas, TX',
     current: false,
-    summary: 'I led hands-on coding lessons and mentored junior instructors. I helped students build real projects, learn to debug, and gain the confidence to explain their own work, and I worked with families to keep them part of the process.',
+    summary: 'I taught hands-on coding lessons and mentored junior instructors. I helped students build real projects, debug them, and talk about their work with confidence.',
     tech: 'JavaScript · Java',
   },
 ];
 
 const FEATURED_PROJECT = {
-  description: "An open-source web app that teaches the Kannada script the way you'd learn a code: match a letter's shape to its sound, then build it into real words. Lessons mix audio, recognition, and typing practice.",
-  tech: 'Open source · Language learning · Web app',
+  description: "An open-source web app for learning the Kannada script. Match a letter's shape to its sound, then build it into real words with audio, recognition, and typing drills.",
+  tech: 'Open source · Web app',
   links: [
     { label: 'Live site', href: 'https://kali-silk-seven.vercel.app' },
     { label: 'Source', href: 'https://github.com/aksharaganapathi/kali' },
@@ -83,7 +83,7 @@ const FEATURED_PROJECT = {
 const PROJECTS = [
   {
     title: 'Autonomous Robotic Arm',
-    description: 'A team project from my robotics course: teaching an SO-101 arm to stack cups by sight. OpenCV finds the cup, camera pixels map to robot coordinates, and an inverse-kinematics pipeline drives the grasp.',
+    description: 'A team project from my robotics course. OpenCV finds the cup, maps camera pixels to robot coordinates, and inverse kinematics drives an SO-101 arm to stack it.',
     tech: 'Python · OpenCV · Inverse kinematics',
     links: [{ label: 'Source', href: 'https://github.com/aksharaganapathi/so101-cup-stacking' }],
     award: null,
@@ -92,7 +92,7 @@ const PROJECTS = [
   },
   {
     title: 'ClarityAI',
-    description: "A full-stack study app that turns your notes into flashcards. Because it uses retrieval-augmented generation, the cards stay grounded in your material and the feedback matches what you're studying.",
+    description: "A study app that turns your notes into flashcards. Retrieval-augmented generation keeps the cards tied to your material and the feedback matches what you're studying.",
     tech: 'RAG · LLMs · Full-stack',
     links: [],
     award: null,
@@ -101,10 +101,10 @@ const PROJECTS = [
   },
   {
     title: 'DrugRadar',
-    description: 'A hackathon web app that checks whether medications interact or cause side effects. NLP handles casual, free-form searches and returns clear answers fast. It took 3rd place in the Saints track, sponsored by Geico.',
+    description: 'A hackathon app that checks medications for interactions and side effects. NLP handles casual searches and answers fast.',
     tech: 'NLP · Respell API · AWS',
     links: [],
-    award: '3rd place · Hack AI',
+    award: '3rd place · Hack AI · Saints track',
     plate: CapsulePlate,
     plateClass: 'bg-ink text-paper',
   },
@@ -359,10 +359,10 @@ function Hero() {
       <div className="hero-enter hero-enter-d2 mt-10 grid items-start gap-10 border-t border-ink pt-8 md:mt-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-6">
           <p className="max-w-xl text-lg leading-[1.65] text-soft text-pretty md:text-[1.2rem]">
-            I&rsquo;m Akshara, a software engineer at AWS in Palo Alto. I work on generative AI for AWS Glue; before that I made PostgreSQL on RDS less likely to fill a disk, and Android sensors at Samsung Research easier to trust.
+            I&rsquo;m Akshara, a software engineer at AWS. I work on generative AI for AWS Glue. Before that I worked on PostgreSQL reliability at RDS and Android tools at Samsung Research.
           </p>
           <p className="mt-4 max-w-xl text-base leading-[1.7] text-soft text-pretty md:text-lg">
-            I like the unglamorous side of software: leaks cleaned up, logs that say something useful, and tests that catch trouble before a customer does.
+            Most of what I enjoy is unglamorous: cleanup jobs, logs that say something useful, and tests that catch problems early.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-medium">
@@ -402,21 +402,21 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="py-12 md:py-16">
-      <SectionHead index="01" title="A little about me" />
+      <SectionHead index="01" title="About me" />
 
       <div className="mt-9 grid gap-12 md:mt-11 md:grid-cols-12 md:gap-8">
         <div className="space-y-5 text-[17px] leading-[1.75] text-soft text-pretty md:col-span-7">
           <p className="text-xl leading-[1.6] text-ink md:text-[1.35rem]">
-            My work sits where cloud infrastructure, distributed data, and AI meet. Right now I&rsquo;m on the team building generative AI for AWS Glue; before that came PostgreSQL reliability on Amazon RDS and Android tooling at Samsung Research America.
+            I care about systems that stay up without drama. My work usually sits in the middle layers: databases, logs, pipelines, and the tooling around them.
           </p>
           <p>
-            I tend to ask &ldquo;what happens when it breaks?&rdquo; and it shapes how I build. On RDS, that meant writing automation to find unused PostgreSQL replication slots and clean them up before WAL logs grew without limit. On Android, it meant test tools and validation that made sensor data trustworthy.
+            I tend to ask &ldquo;what happens when it breaks?&rdquo; On RDS, that meant writing automation to find unused PostgreSQL replication slots and clean them up before WAL logs grew. On Android, it meant test tools that made sensor data trustworthy.
           </p>
           <p>
-            What I enjoy most is the quiet work: a cleanup job that keeps a disk from filling up, a log line that explains a failure, a test that catches a bug before a customer does. Big systems stay reliable because of small, careful decisions.
+            I&rsquo;ve also taught coding at iCode, where I mentored new instructors and helped students debug their first real projects. I still think explaining an idea clearly is half of engineering.
           </p>
           <p>
-            I&rsquo;ve also taught programming at iCode, where I mentored new instructors and helped students debug their first real projects. I still think explaining an idea clearly is half of engineering. These days I&rsquo;m also building Kali, an open-source app that teaches the Kannada script one letter at a time.
+            These days I&rsquo;m building Kali, an open-source app that teaches the Kannada script one letter at a time.
           </p>
         </div>
 
@@ -424,7 +424,7 @@ function About() {
           <div className="border-t-2 border-ink pt-5">
             <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">Margin note</p>
             <p className="mt-3 font-display text-[1.9rem] leading-[1.15] tracking-[-0.01em] text-ink">
-              &ldquo;Small, careful fixes are what keep <em className="text-accent italic">big systems</em> alive.&rdquo;
+              &ldquo;Small fixes keep <em className="text-accent italic">big systems</em> alive.&rdquo;
             </p>
           </div>
 
@@ -638,7 +638,7 @@ function Contact() {
           Good conversations make better systems. <em className="text-accent italic">Let&rsquo;s have one.</em>
         </h2>
         <p className="mt-6 max-w-xl text-[17px] leading-[1.75] text-soft text-pretty">
-          I&rsquo;m always glad to talk about infrastructure, distributed systems, AI, teaching, or whatever you&rsquo;re building. Email is the fastest way to reach me.
+          I&rsquo;m always up for a conversation about infrastructure, distributed systems, AI, or whatever you&rsquo;re building. Email is the fastest way to reach me.
         </p>
 
         <div className="mt-9">

@@ -23,10 +23,10 @@ const CARD_ROWS = [
 ];
 
 const INTERESTS = [
-  'Distributed systems & backend engineering',
-  'Cloud infrastructure & reliability',
   'AI infrastructure & agentic systems',
+  'Distributed systems & backend engineering',
   'Big data & distributed processing',
+  'Cloud infrastructure & reliability',
 ];
 
 const EXPERIENCE = [
@@ -37,7 +37,7 @@ const EXPERIENCE = [
     period: 'Aug 2026 — Present',
     location: 'Palo Alto, CA · On-site',
     current: true,
-    summary: "I build generative AI features for AWS Glue, AWS's serverless data integration service. My work is mostly Python and Java, plus finding practical ways to use AI in real data pipelines.",
+    summary: "I build generative AI features for AWS Glue, AWS's serverless data integration service. It's fast-moving work — mostly Python and Java, and finding practical ways to use AI on real data pipelines.",
     tech: 'Python · Java · Generative AI · AWS Glue',
   },
   {
@@ -362,7 +362,7 @@ function Hero() {
       </p>
 
       <h1 className="hero-enter hero-enter-d1 mt-7 max-w-5xl font-display text-[2.7rem] leading-[1.03] tracking-[-0.02em] text-ink text-balance sm:text-6xl md:text-7xl lg:text-[5.3rem]">
-        I build the <em className="text-accent italic">quiet parts</em> that keep big systems running.
+        I build <em className="text-accent italic">AI systems</em> that hold up at scale.
       </h1>
 
       <div className="hero-enter hero-enter-d2 mt-10 grid items-start gap-10 border-t border-ink pt-8 md:mt-14 md:grid-cols-12 md:gap-8">
@@ -371,7 +371,7 @@ function Hero() {
             I&rsquo;m Akshara, a software engineer at AWS. I work on generative AI for AWS Glue. Before that I worked on PostgreSQL reliability at RDS and Android tools at Samsung Research.
           </p>
           <p className="mt-4 max-w-xl text-base leading-[1.7] text-soft text-pretty md:text-lg">
-            I like making systems more reliable: fewer failures, cleaner data, and logs that actually help.
+            I&rsquo;m most excited by what&rsquo;s new — generative AI, agentic systems, big data — and by making it solid enough to rely on.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-medium">
@@ -420,7 +420,7 @@ function About() {
             I&rsquo;ve worked on two AWS teams: RDS, where I focused on PostgreSQL reliability, and now Glue, where I build generative AI features. Before AWS, I built Android tooling at Samsung Research.
           </p>
           <p>
-            The thread through most of my work is reliability: finding problems before customers do, whether that&rsquo;s an unused replication slot filling up storage or sensor data you can trust.
+            I like working on new technology: figuring out what works, then making it dependable. That habit comes from my time on PostgreSQL and Android.
           </p>
           <p>
             I studied computer science at UT Dallas and taught coding at iCode, where I mentored new instructors and helped students debug their first real projects.
@@ -434,7 +434,7 @@ function About() {
           <div className="border-t-2 border-ink pt-5">
             <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">Margin note</p>
             <p className="mt-3 font-display text-[1.9rem] leading-[1.15] tracking-[-0.01em] text-ink">
-              &ldquo;Small fixes keep <em className="text-accent italic">big systems</em> alive.&rdquo;
+              &ldquo;Build the <em className="text-accent italic">new thing</em>. Then make it hold up.&rdquo;
             </p>
           </div>
 
@@ -648,7 +648,7 @@ function Contact() {
           Good conversations make better systems. <em className="text-accent italic">Let&rsquo;s have one.</em>
         </h2>
         <p className="mt-6 max-w-xl text-[17px] leading-[1.75] text-soft text-pretty">
-          I&rsquo;m always up for a conversation about infrastructure, distributed systems, AI, or whatever you&rsquo;re building. Email is the fastest way to reach me.
+          I&rsquo;m always up for a conversation about AI, distributed systems, infrastructure, or whatever you&rsquo;re building. Email is the fastest way to reach me.
         </p>
 
         <div className="mt-9">
